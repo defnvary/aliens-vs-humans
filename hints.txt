@@ -91,3 +91,92 @@ Start implementing those unique ideas you thought of for Humans to utilize!
 Don’t forget that whatever unique abilities Humans possess, they can, and 
 usually do, interact with or change how their inherited abilities function 
 (the ones they inherit from the shared entity class).
+
+5. Time for Alien
+
+Now that you have Humans built, work on the Alien class (or classes) 
+next! And just like before, remember how you approached the other classes 
+and you’re on your way to building up these unique entities as well.
+
+Just like with Humans, an Alien might interact with some of their base 
+traits in unique ways. For instance, maybe they regenerate health. This 
+might require you to create some unique interactions with some inherited 
+variables and some non-inherited variables (for instance, keeping track 
+of a maxHp variable in the event any healing is percentage-based).
+
+6. A Suitable Environment
+
+Now create an Environment class. This can be done in numerous ways and can 
+perform to any extent in regard to the interactions. In this case, we want 
+the Environment to handle the interaction between entities, which is an 
+important distinction from letting entities directly affect one another.
+
+In the latter case, perhaps an Entity class has a way to damage other 
+entities. Naturally, this means any Entity object has a means to damage 
+any other Entity object regardless of being in the same environment. This 
+is good for testing functionality, but what if you want to also keep track 
+of how far those entities are apart or if one is in a different environment 
+altogether?
+
+That’s where an Environment class will come in handy. It makes those 
+“interactions” relative to an environment, which gives you more control 
+over the rules for how interaction is performed. You can add distance 
+criteria, and maybe even alter damage values for certain items or 
+abilities based on the range of the target taking that damage.
+
+In any case, design your Environment in any way you feel best assimilates 
+your unique traits between entities. A useful tool to house entities 
+in an environment is an ArrayList of entities, which allows you to 
+dynamically add and remove entities at will to the environment.
+
+However, if you intend to try to calculate some form of “distance” 
+between entities, consider a double array of entities instead.
+
+Environments can get very complex very quickly depending on the 
+implementations you want to make. For instance, say you want to create 
+Item or Weapon class objects, with unique variations that perform 
+unique things and want to populate your environment with these objects 
+for the entities to use and pick up.
+
+This would require a bit more complexity, because how do we distinguish 
+any given slot of the environment in such a way to house all these 
+different potential objects? What if we want to have an entity in the 
+same environment slot as an item?
+
+One way to solve this is creating an Environment out of Cell objects. 
+A Cell would be a class object you create that will populate 
+Environment (for instance, your Environment can contain a double 
+array of Cell objects) that can now be designed to have a possible 
+instance, or instances, of any variable you want to house in that 
+cell. For example, a Cell might have a variable for an entity, 
+but also a slot for an item or weapon. You can then add your own l
+imits on how many of any object can exist within one Cell of the Environment.
+
+As your complexity scales, never feel afraid to cut some of your 
+ideas back a bit if things are getting too complex. Of course, some 
+programmers also enjoy the difficulty of scaling complexity as their 
+ideas enter the implementation phase!
+
+Additionally, @Before and @After may help reduce this complexity as 
+it evolves. For instance, populating the environment with the same 
+objects in some specific way before every test and then clearing the 
+environment of objects after each test. This would allow multiple 
+tests to interact with the same objects but have insurance that those 
+objects always start with the same setup.
+
+7. Finale Test
+
+You’ve been writing tests as you go, diligently adhering to the 
+“Red — Green — Refactor!” mantra. The final step of any project 
+is to run all of the tests and hope that everything passes.
+
+Make your project go green! With your diligence along the way, you’ve 
+also guaranteed that all aspects of your code have test coverage, 
+which is very, very good coding practice.
+
+Once your project’s tests are all green, congratulations, you’re finished!
+
+If some of your tests are red but were green when tested individually, 
+check to see if they interact with any shared variables that could be 
+interfering with other tests run in the same test class.
+
