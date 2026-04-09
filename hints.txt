@@ -1,0 +1,92 @@
+1. Consider Your Inheritance Plan
+
+Let’s break down this project. You’re designing two class objects that 
+represent Humans and Aliens. These classes will have some amount of traits 
+and abilities that are either shared between them or unique to themselves. 
+They’ll then be placed in an environment where they can directly interact 
+and affect one another.
+
+To begin this project, you’ll have to figure out which traits and 
+abilities are unique to each entity and which are shared. Some questions 
+you might want to consider are:
+
+    What are the most basic traits of any entity?
+    Are there actions both entities can perform?
+    How will an entity’s unique traits affect any actions made?
+    How are humans and aliens differentiated?
+
+Some shared traits and abilities you can consider for both entities:
+
+    Can deal and take damage
+    Can activate skills and/or abilities
+    Can use weapons and/or items
+    Have health and a name
+
+Some unique traits you can consider for Humans:
+
+    Can wear armor to reduce incoming damage
+    Can use special skills and/or abilities unique to humans
+    Can eat food for special effects
+
+Some unique traits you can consider for Aliens:
+
+    Can heal/regenerate health
+    Can use special skills and/or abilities based on their alien race
+    Can mutate
+    Can come in variations of Aliens that do different things
+
+2. Figure Out Your Class Structure
+
+Design a way to implement your inheritance plan. Create a class that 
+houses all the shared traits and abilities for all your entities to 
+inherit from. Create classes for your unique entities (Human, Alien, etc).
+
+Remember, for every class you make, there needs to be a Test version 
+of that class too!
+
+Remember, you can use the constructor from the super-class a 
+subclass is inheriting from to create a unique constructor with additional 
+parameters for the subclass.
+
+For example, a Human can call the super() constructor from Entity that 
+includes parameters for name, hp, and atk. Human can then have its own 
+constructor that accepts additional parameters such as armor to build 
+into their unique aspects.
+
+A Human constructor may look like this: Human(String name, int hp, int atk, int armor)
+
+3. Start with whats common
+
+Start implementing the code shared by your entities into the class that 
+houses all shared traits and abilities.
+
+For instance, any shared variables go here as well as any shared methods.
+
+To get you into the habit of testing your code as you go, let’s walk through 
+an example.
+
+Inside the Test class for this shared class, create a simple test method 
+that will check the instantiation of an entity object (we’ll use this 
+terminology when addressing the “shared class” here that Human and Alien 
+inherit from). Here is where you design your constructor.
+
+Once you establish what parameters you want for the creation of an entity 
+object, you may notice the IDE warning you that this constructor doesn’t exist. 
+That’s okay! Write a simple assertEquals() call in your test method for 
+each variable being set by the constructor (we want to make sure when the 
+object is created, nothing went wrong, and it still remembers its information). 
+This will likely require you to call getters that don’t exist. Don’t worry, 
+write the test anyway!
+
+4. Now Onto `Human`
+
+Now that Humans understand they’re some form of entity with shared attributes 
+between other entities, you can start designing the unique traits only Human 
+entities have.
+
+Just like before, start with tests and work your way into the code from there. 
+Start implementing those unique ideas you thought of for Humans to utilize!
+
+Don’t forget that whatever unique abilities Humans possess, they can, and 
+usually do, interact with or change how their inherited abilities function 
+(the ones they inherit from the shared entity class).
