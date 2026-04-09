@@ -1,42 +1,18 @@
 public class Human extends Entity {
-    private boolean armour;
+    private int armour;
 
-    public Human(String name, int health) {
-        super(name, health);
+    Human (String name, int health, int attack, int armour) {
+        super(name, health, attack);
+        this.armour = armour;
     }
 
-    public void wearArmour(boolean wear) {
-        armour = wear;
+    public void takeDamage(Entity entityAtk) {
+        this.setHealth(this.getHealth() + Math.max(entityAtk.getAttack() - armour, 0));
+        System.out.println("Remaining Health: " + this.getHealth());
     }
 
-    @Override
-    public void takeDamage(int damage) {
-        if (armour) {
-            super.takeDamage(damage - 10);
-        } else super.takeDamage(damage);
-    }
-
-    public void eatFood() {
-        setHealth(getHealth() + 10);
-    }
-
-    
-    public void showSkills() {
-        activateSkill("Running");
-        activateSkill("Talking");
-        System.out.print("Skills: ");
-        for (String skill : this.getSkills()) {
-            System.out.print(skill + " ");
-        }
-        System.out.println();
+    public int armourPow() {
+        return armour;
     }
     
-
-    public static void main(String[] args) {
-        Human h1 = new Human("Wafer", 30);
-        h1.wearArmour(true);
-        h1.takeDamage(20);
-        h1.showSkills();
-        System.out.println(h1.getHealth());
-    }
 }
