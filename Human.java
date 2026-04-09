@@ -1,18 +1,23 @@
 public class Human extends Entity {
+
     private int armour;
 
-    Human (String name, int health, int attack, int armour) {
-        super(name, health, attack);
+    public Human(String name, int maxHp, int atk, int armour) {
+        super(name, maxHp, atk);
         this.armour = armour;
     }
 
-    public void takeDamage(Entity entityAtk) {
-        this.setHealth(this.getHealth() + Math.max(entityAtk.getAttack() - armour, 0));
-        System.out.println("Remaining Health: " + this.getHealth());
+    public void setArmour(int armour) {
+        this.armour = armour;
     }
 
-    public int armourPow() {
+    public int getArmour() {
         return armour;
     }
-    
+
+    @Override
+    public void takeDamage(int damage) {
+        if (damage > armour) super.takeDamage(damage - armour);
+        else System.out.println("armour protection > damage");
+    }
 }

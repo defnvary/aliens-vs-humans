@@ -1,27 +1,33 @@
 public class Alien extends Entity {
 
-    private boolean visible;
+    private String race;
 
-    Alien(String name, int attack, boolean visible) {
-        super(name, 100, attack);
-        this.visible = visible;
-    } 
-
-    public void regenHealth() {
-        this.setHealth(100);
-        System.out.println("Health set to Max");
-    }
-    
-    public void takeDamage(Entity entityAtk) {
-        if (visible) {
-            this.setHealth(this.getHealth() - entityAtk.getAttack());
-            System.out.println("Health now: " + this.getHealth());
-        } else {
-            System.out.println("I am invisible !!!");
-        }
+    public Alien(String name, int maxHp, int atk, String race) {
+        super(name, maxHp, atk);
+        this.race = race;
     }
 
-    public boolean getVisibility() {
-        return visible;
+    public Alien(String name, int maxHp, int atk) {
+        super(name, maxHp, atk);
+        this.race = null;
+    }
+
+    public void setRace(String race) {
+        this.race = race;
+    }
+
+    public String getRace() {
+        return this.race;
+    }
+
+    public void regenerate() {
+        int regenPercent;
+        if (race == null) regenPercent = 10;
+        else if (race.equals("warrior")) {
+            regenPercent = 20;
+        } else if (race.equals("scout")) regenPercent = 30;
+        else regenPercent = 10;
+
+        this.setHealth(this.getHealth() + (int) (regenPercent * 0.01 * getMaxHp()));
     }
 }
